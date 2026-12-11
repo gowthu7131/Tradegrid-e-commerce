@@ -5,14 +5,13 @@ import {
   fetchBaseQuery,
   FetchBaseQueryError,
 } from "@reduxjs/toolkit/query/react";
+import { API_BASE_URL } from "../../api/client";
 import {
   AuthState,
   clearCredentials,
   getStoredGuestToken,
   setCredentials,
 } from "../slices/authSlice";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api/v1";
 
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: API_BASE_URL,

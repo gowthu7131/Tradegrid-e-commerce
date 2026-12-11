@@ -1,0 +1,19 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tg-fav-bg" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="55%" stop-color="#3730A3" />
+      <stop offset="100%" stop-color="#312E81" />
+    </linearGradient>
+    <linearGradient id="tg-fav-border" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="37" height="37" rx="9.5" fill="url(#tg-fav-bg)" stroke="url(#tg-fav-border)" stroke-width="1.5" />
+  <path d="M27.5 1.5V12.5H38.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+  <path d="M7.5 9.5H24.5V13.3H17.8V28.5H13.8V13.3H7.5V9.5Z" fill="#FFFFFF" />
+  <path d="M19.5 15.5H32V19H23V26H28.5V23.2H25.2V20.2H32V29.5H19.5V15.5Z" fill="#E0E7FF" />
+  <circle cx="32.2" cy="7.8" r="4.4" fill="#090D16" fill-opacity="0.45" />
+  <circle cx="32.2" cy="7.8" r="3" fill="#10B981" />
+</svg>

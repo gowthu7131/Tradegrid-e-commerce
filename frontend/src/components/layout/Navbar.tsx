@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { API_HEALTH_URL } from "../../api/client";
 import { useAppDispatch, useAppSelector } from "../../store";
 import { useLoginMutation, useLogoutMutation } from "../../store/api/authApi";
 import { useGetCartQuery } from "../../store/api/cartApi";
@@ -25,6 +26,7 @@ import {
   setSpotlightOpen,
 } from "../../store/slices/uiSlice";
 import { extractApiError } from "../../utils/format";
+import { TradeGridLogo } from "../common/TradeGridLogo";
 
 const DEMO_ROLES = [
   {
@@ -80,9 +82,7 @@ export function Navbar() {
   const [backendOnline, setBackendOnline] = useState<boolean>(true);
 
   useEffect(() => {
-    const apiBase = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api/v1";
-    const healthUrl = apiBase.replace(/\/api\/v1\/?$/, "") + "/api/health/";
-    fetch(healthUrl)
+    fetch(API_HEALTH_URL)
       .then((res) => setBackendOnline(res.ok))
       .catch(() => setBackendOnline(false));
   }, []);
@@ -135,9 +135,10 @@ export function Navbar() {
             }}
             className="group flex items-center gap-2.5 text-left focus:outline-none"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-royal to-royal-light text-white shadow-royal-glow transition-transform duration-200 group-hover:-translate-y-0.5">
-              <span className="font-data text-xs font-bold tracking-tighter">TG</span>
-            </div>
+            <TradeGridLogo
+              size={38}
+              className="shadow-royal-glow transition-transform duration-200 group-hover:-translate-y-0.5"
+            />
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-data text-sm font-bold tracking-tight text-white">
