@@ -56,19 +56,19 @@ function RevenueSparkline({
     >
       <defs>
         <linearGradient id="tgSparkGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0D9488" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#0D9488" stopOpacity="0.0" />
+          <stop offset="0%" stopColor="#10B981" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#10B981" stopOpacity="0.0" />
         </linearGradient>
       </defs>
       <path d={points.areaPath} fill="url(#tgSparkGrad)" />
-      <path d={points.linePath} fill="none" stroke="#0D9488" strokeWidth="2" strokeLinecap="round" />
+      <path d={points.linePath} fill="none" stroke="#10B981" strokeWidth="2.2" strokeLinecap="round" />
       {points.coords.map((c) => (
         <circle
           key={c.label}
           cx={c.x}
           cy={c.y}
-          r={c.v > 0 ? 3 : 2}
-          fill={c.v > 0 ? "#FF4D1C" : "#6E6D68"}
+          r={c.v > 0 ? 3.2 : 2}
+          fill={c.v > 0 ? "#F59E0B" : "#475569"}
         />
       ))}
     </svg>
@@ -117,8 +117,10 @@ export function VendorDashboardPage() {
     return (
       <main className="mx-auto max-w-[880px] px-4 py-12 sm:px-6">
         <div className="bento-card p-8 text-center">
-          <LayoutDashboard className="mx-auto h-8 w-8 text-verified" />
-          <h1 className="mt-3 text-xl font-bold text-ink">Vendor Command Center</h1>
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-verified-soft text-verified">
+            <LayoutDashboard className="h-6 w-6" />
+          </div>
+          <h1 className="mt-4 text-xl font-bold text-ink">Vendor Command Center</h1>
           <p className="mt-1.5 text-sm text-ink-muted">
             Sign in with a verified vendor account (or click <strong>DEMO: VENDOR</strong> in the
             top command bar) to manage inventory and sub-orders.
@@ -126,7 +128,7 @@ export function VendorDashboardPage() {
           <button
             type="button"
             onClick={() => dispatch(openAuthModal("login"))}
-            className="mt-5 rounded-xl bg-ink px-5 py-2.5 text-xs font-semibold text-white hover:bg-signal"
+            className="btn-royal mt-5 rounded-xl px-5 py-2.5 text-xs font-semibold"
           >
             Sign In as Vendor
           </button>
@@ -139,7 +141,7 @@ export function VendorDashboardPage() {
     return (
       <main className="mx-auto max-w-[880px] px-4 py-12 sm:px-6">
         <div className="bento-card p-8">
-          <span className="rounded bg-amberalert-soft px-2.5 py-1 font-data text-xs font-bold text-amberalert">
+          <span className="rounded-md bg-amberalert-soft px-2.5 py-1 font-data text-xs font-bold text-amberalert">
             KYC VERIFICATION PENDING
           </span>
           <h1 className="mt-3 text-xl font-bold text-ink">
@@ -217,37 +219,37 @@ export function VendorDashboardPage() {
 
   return (
     <main className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      {/* Obsidian Vendor Command Center Header */}
+      <div className="hero-mesh-obsidian flex flex-wrap items-end justify-between gap-4 p-6 sm:p-7">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded bg-verified-soft px-2 py-0.5 font-data text-[10px] font-bold text-verified">
-              <ShieldCheck className="h-3 w-3" />
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-verified-bright/30 bg-verified/15 px-3 py-1 font-data text-[10px] font-bold text-verified-bright">
+              <ShieldCheck className="h-3.5 w-3.5" />
               VERIFIED VENDOR OS
             </span>
-            <span className="font-data text-xs text-ink-muted">
+            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-data text-[11px] tabular-nums text-slate-300">
               GSTIN {user.vendor_profile?.gstin}
             </span>
           </div>
-          <h1 className="mt-1.5 text-2xl font-extrabold tracking-tightest text-ink sm:text-3xl">
+          <h1 className="mt-2.5 text-2xl font-extrabold tracking-tightest text-white sm:text-3xl">
             {user.vendor_profile?.store_name} — Command Center
           </h1>
         </div>
-        <span className="font-data text-xs text-ink-muted">
+        <span className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 font-data text-[11px] font-semibold text-amberalert-bright">
           CLICK ANY STOCK OR PRICE CELL TO EDIT INLINE
         </span>
       </div>
 
-      {/* Obsidian Bento KPI Strip */}
+      {/* Executive Dark KPI Summary Cards */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         <div className="bento-obsidian flex flex-col justify-between p-5 md:col-span-2 xl:col-span-1">
           <div className="flex items-center justify-between">
-            <span className="font-data text-[10px] uppercase tracking-wider text-white/60">
+            <span className="font-data text-[10px] font-semibold uppercase tracking-wider text-slate-400">
               7-Day Gross Revenue
             </span>
-            <TrendingUp className="h-4 w-4 text-verified" />
+            <TrendingUp className="h-4 w-4 text-verified-bright" />
           </div>
-          <p className="mt-2 font-data text-2xl font-bold text-white">
+          <p className="mt-2 font-data text-2xl font-bold tabular-nums text-white">
             {isLoadingAnalytics ? "—" : formatINR(analytics?.total_revenue ?? "0.00")}
           </p>
           <div className="mt-3">
@@ -256,52 +258,58 @@ export function VendorDashboardPage() {
         </div>
 
         <div className="bento-obsidian flex flex-col justify-between p-5">
-          <span className="font-data text-[10px] uppercase tracking-wider text-white/60">
+          <span className="font-data text-[10px] font-semibold uppercase tracking-wider text-slate-400">
             Sub-Order Pipeline
           </span>
           <div>
-            <p className="mt-2 font-data text-3xl font-bold text-white">
+            <p className="mt-2 font-data text-3xl font-bold tabular-nums text-white">
               {analytics?.total_orders ?? 0}
             </p>
-            <p className="mt-1 font-data text-xs text-amberalert">
+            <p className="mt-1.5 font-data text-xs font-semibold tabular-nums text-amberalert-bright">
               {analytics?.pending_orders ?? 0} awaiting action
             </p>
           </div>
         </div>
 
         <div className="bento-obsidian flex flex-col justify-between p-5">
-          <span className="font-data text-[10px] uppercase tracking-wider text-white/60">
+          <span className="font-data text-[10px] font-semibold uppercase tracking-wider text-slate-400">
             Active Catalog Products
           </span>
           <div>
-            <p className="mt-2 font-data text-3xl font-bold text-white">
+            <p className="mt-2 font-data text-3xl font-bold tabular-nums text-white">
               {analytics?.active_products ?? 0}
             </p>
-            <p className="mt-1 font-data text-xs text-verified">LIVE ON STOREFRONT</p>
+            <p className="mt-1.5 font-data text-xs font-semibold text-verified-bright">
+              LIVE ON STOREFRONT
+            </p>
           </div>
         </div>
 
         <div className="bento-obsidian flex flex-col justify-between p-5">
           <div className="flex items-center justify-between">
-            <span className="font-data text-[10px] uppercase tracking-wider text-white/60">
+            <span className="font-data text-[10px] font-semibold uppercase tracking-wider text-slate-400">
               Low-Stock Pulse Alerts
             </span>
             <span className="relative flex h-2.5 w-2.5">
               {(analytics?.low_stock_count ?? 0) > 0 && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amberalert-bright opacity-75" />
               )}
               <span
                 className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
-                  (analytics?.low_stock_count ?? 0) > 0 ? "bg-signal" : "bg-verified"
+                  (analytics?.low_stock_count ?? 0) > 0
+                    ? "bg-amberalert-bright"
+                    : "bg-verified-bright"
                 }`}
               />
             </span>
           </div>
           <div>
-            <p className="mt-2 font-data text-3xl font-bold text-white">
+            <p className="mt-2 font-data text-3xl font-bold tabular-nums text-white">
               {analytics?.low_stock_count ?? 0}
             </p>
-            <p className="mt-1 font-data text-xs text-white/70">SKUs at ≤ 5 units</p>
+            <p className="mt-1.5 font-data text-xs tabular-nums text-slate-300">
+              SKUs at ≤ 5 units
+            </p>
           </div>
         </div>
       </section>
@@ -312,26 +320,26 @@ export function VendorDashboardPage() {
         <div className="bento-card overflow-hidden xl:col-span-7">
           <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
             <div className="flex items-center gap-2">
-              <Package className="h-4 w-4 text-signal" />
+              <Package className="h-4 w-4 text-royal" />
               <h2 className="text-sm font-bold text-ink">Inline Click-to-Edit Inventory Matrix</h2>
             </div>
-            <span className="font-data text-[10px] text-ink-muted">
+            <span className="font-data text-[10px] font-semibold text-ink-muted">
               ENTER TO SAVE · ESC TO CANCEL
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left">
-              <thead className="border-b border-hairline bg-canvas font-data text-[10px] uppercase text-ink-muted">
+              <thead className="border-b border-hairline bg-canvas font-data text-[10px] font-bold uppercase tracking-wider text-ink-muted">
                 <tr>
-                  <th className="px-4 py-2.5">SKU</th>
-                  <th className="px-4 py-2.5">Product</th>
-                  <th className="px-4 py-2.5">Stock</th>
-                  <th className="px-4 py-2.5">Retail ₹</th>
-                  <th className="px-4 py-2.5">Bulk ₹</th>
+                  <th className="px-4 py-3">SKU</th>
+                  <th className="px-4 py-3">Product</th>
+                  <th className="px-4 py-3">Stock</th>
+                  <th className="px-4 py-3">Retail ₹</th>
+                  <th className="px-4 py-3">Bulk ₹</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-hairline font-data text-xs">
+              <tbody className="divide-y divide-hairline font-data text-xs tabular-nums">
                 {isLoadingProducts ? (
                   <tr>
                     <td colSpan={5} className="px-4 py-8 text-center text-ink-muted">
@@ -364,20 +372,20 @@ export function VendorDashboardPage() {
                                   if (e.key === "Enter") commitInlineEdit();
                                   if (e.key === "Escape") setEditingCell(null);
                                 }}
-                                className="w-20 rounded border border-ink bg-surface px-1.5 py-0.5 text-xs font-bold text-ink focus:outline-none"
+                                className="w-20 rounded-lg border border-royal bg-surface px-2 py-1 text-xs font-bold tabular-nums text-ink focus:outline-none"
                               />
                               <button
                                 type="button"
                                 disabled={isSavingCell}
                                 onClick={commitInlineEdit}
-                                className="rounded bg-verified p-1 text-white"
+                                className="rounded-lg bg-verified p-1 text-white"
                               >
                                 <Check className="h-3 w-3" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setEditingCell(null)}
-                                className="rounded border border-hairline p-1 text-ink-muted"
+                                className="rounded-lg border border-hairline p-1 text-ink-muted hover:text-ink"
                               >
                                 <X className="h-3 w-3" />
                               </button>
@@ -395,29 +403,32 @@ export function VendorDashboardPage() {
                                 value: rawVal,
                               })
                             }
-                            className="group inline-flex items-center gap-1.5 rounded px-1.5 py-1 transition-colors hover:bg-canvas"
+                            className="group inline-flex items-center gap-1.5 rounded-lg px-2 py-1 transition-colors hover:bg-royal-soft/70"
                           >
                             <span
                               className={
                                 field === "stock_quantity" && isLow
-                                  ? "font-bold text-signal"
+                                  ? "font-bold text-amberalert"
                                   : "font-semibold text-ink"
                               }
                             >
                               {displayVal}
                             </span>
-                            <Edit3 className="h-3 w-3 text-ink-muted opacity-0 transition-opacity group-hover:opacity-100" />
+                            <Edit3 className="h-3 w-3 text-royal opacity-0 transition-opacity group-hover:opacity-100" />
                           </button>
                         );
                       };
 
                       return (
-                        <tr key={variant.id} className="hover:bg-canvas/40">
-                          <td className="px-4 py-2.5 font-bold text-ink">{variant.sku}</td>
-                          <td className="max-w-[200px] truncate px-4 py-2.5 font-sans text-xs font-medium text-ink">
+                        <tr
+                          key={variant.id}
+                          className="transition-colors hover:bg-indigo-50/40"
+                        >
+                          <td className="px-4 py-3 font-bold text-ink">{variant.sku}</td>
+                          <td className="max-w-[200px] truncate px-4 py-3 font-sans text-xs font-medium text-ink">
                             {product.title}
                           </td>
-                          <td className="px-4 py-2.5">
+                          <td className="px-4 py-3">
                             <div className="flex items-center gap-1.5">
                               {isLow && <AlertTriangle className="h-3.5 w-3.5 text-amberalert" />}
                               {renderEditableCell(
@@ -427,14 +438,14 @@ export function VendorDashboardPage() {
                               )}
                             </div>
                           </td>
-                          <td className="px-4 py-2.5">
+                          <td className="px-4 py-3">
                             {renderEditableCell(
                               "retail_price",
                               formatINR(variant.retail_price),
                               variant.retail_price
                             )}
                           </td>
-                          <td className="px-4 py-2.5">
+                          <td className="px-4 py-3">
                             {renderEditableCell(
                               "bulk_price",
                               formatINR(variant.bulk_price),
@@ -458,7 +469,9 @@ export function VendorDashboardPage() {
               <Truck className="h-4 w-4 text-verified" />
               <h2 className="text-sm font-bold text-ink">Sub-Order Fulfillment Pipeline</h2>
             </div>
-            <span className="font-data text-[10px] text-ink-muted">{subOrders.length} ORDERS</span>
+            <span className="font-data text-[10px] font-semibold tabular-nums text-ink-muted">
+              {subOrders.length} ORDERS
+            </span>
           </div>
 
           <div className="max-h-[600px] divide-y divide-hairline overflow-y-auto">
@@ -476,7 +489,10 @@ export function VendorDashboardPage() {
                 const canCancel = ["PENDING", "CONFIRMED", "PACKED"].includes(sub.status);
 
                 return (
-                  <div key={sub.id} className="space-y-3 p-4">
+                  <div
+                    key={sub.id}
+                    className="space-y-3 p-4 transition-colors hover:bg-indigo-50/30"
+                  >
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
@@ -484,12 +500,12 @@ export function VendorDashboardPage() {
                             {sub.sub_order_number}
                           </span>
                           <span
-                            className={`rounded px-2 py-0.5 font-data text-[10px] font-bold ${
+                            className={`rounded-md px-2 py-0.5 font-data text-[10px] font-bold ${
                               sub.status === "DELIVERED"
                                 ? "bg-verified-soft text-verified"
                                 : sub.status === "CANCELLED"
-                                ? "bg-signal/10 text-signal"
-                                : "bg-canvas text-ink"
+                                ? "bg-signal-soft text-signal"
+                                : "bg-royal-soft text-royal"
                             }`}
                           >
                             {sub.status}
@@ -499,12 +515,12 @@ export function VendorDashboardPage() {
                           {sub.customer_email} · Payment {sub.payment_status}
                         </p>
                       </div>
-                      <span className="font-data text-xs font-bold text-ink">
+                      <span className="font-data text-xs font-bold tabular-nums text-ink">
                         {formatINR(sub.total_amount)}
                       </span>
                     </div>
 
-                    <div className="rounded-lg border border-hairline bg-canvas/60 px-3 py-2 font-data text-[11px] text-ink-muted">
+                    <div className="rounded-xl border border-hairline bg-canvas/70 px-3 py-2 font-data text-[11px] tabular-nums text-ink-muted">
                       {sub.items.map((i) => `${i.quantity}× ${i.sku_snapshot}`).join(" · ")}
                     </div>
 
@@ -518,7 +534,7 @@ export function VendorDashboardPage() {
                             onChange={(e) =>
                               setTrackingInputs({ ...trackingInputs, [sub.id]: e.target.value })
                             }
-                            className="min-w-[170px] flex-1 rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-data text-[11px] text-ink focus:border-ink focus:bg-surface focus:outline-none"
+                            className="min-w-[170px] flex-1 rounded-xl border border-hairline bg-canvas px-3 py-1.5 font-data text-[11px] text-ink focus:border-royal focus:bg-surface focus:outline-none"
                           />
                         )}
                         {action && (
@@ -526,7 +542,7 @@ export function VendorDashboardPage() {
                             type="button"
                             disabled={isUpdatingStatus}
                             onClick={() => handleStatusStep(sub.id, action.next)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 font-data text-[11px] font-semibold text-white transition-colors hover:bg-verified disabled:opacity-50"
+                            className="btn-royal inline-flex items-center gap-1 rounded-xl px-3.5 py-1.5 font-data text-[11px] font-semibold disabled:opacity-50"
                           >
                             <span>{action.label}</span>
                             <ArrowRight className="h-3 w-3" />
@@ -537,7 +553,7 @@ export function VendorDashboardPage() {
                             type="button"
                             disabled={isUpdatingStatus}
                             onClick={() => handleStatusStep(sub.id, "CANCELLED")}
-                            className="rounded-lg border border-hairline px-2.5 py-1.5 font-data text-[11px] font-semibold text-signal hover:border-signal"
+                            className="rounded-xl border border-hairline px-3 py-1.5 font-data text-[11px] font-semibold text-signal transition-colors hover:border-signal hover:bg-signal-soft"
                           >
                             Cancel
                           </button>

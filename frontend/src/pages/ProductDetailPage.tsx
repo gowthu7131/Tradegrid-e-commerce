@@ -74,7 +74,7 @@ export function ProductDetailPage() {
           <p className="text-base font-bold text-ink">Product not found</p>
           <Link
             to="/"
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white"
+            className="btn-royal mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Return to Storefront
@@ -107,7 +107,7 @@ export function ProductDetailPage() {
       <div className="flex items-center justify-between">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink/40"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-hairline bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-slate-300"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Catalog
@@ -141,7 +141,7 @@ export function ProductDetailPage() {
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-verified" />
                 <span className="text-sm font-bold text-ink">{product.vendor.store_name}</span>
-                <span className="rounded bg-verified-soft px-1.5 py-0.5 font-data text-[10px] font-semibold text-verified">
+                <span className="rounded-md bg-verified-soft px-2 py-0.5 font-data text-[10px] font-bold text-verified">
                   KYC VERIFIED
                 </span>
               </div>
@@ -150,9 +150,11 @@ export function ProductDetailPage() {
                 {product.vendor.city ? ` · ${product.vendor.city}` : ""}
               </p>
             </div>
-            <div className="rounded-lg border border-hairline bg-canvas px-3 py-1.5 text-right font-data">
-              <span className="block text-[10px] text-ink-muted">SUPPLIER RATING</span>
-              <span className="text-sm font-bold text-ink">★ {product.vendor.rating}</span>
+            <div className="rounded-xl border border-amberalert/25 bg-amberalert-soft px-3.5 py-1.5 text-right font-data">
+              <span className="block text-[9px] font-semibold text-amberalert">SUPPLIER RATING</span>
+              <span className="text-sm font-bold tabular-nums text-amberalert">
+                ★ {product.vendor.rating}
+              </span>
             </div>
           </div>
         </div>
@@ -161,11 +163,11 @@ export function ProductDetailPage() {
         <div className="space-y-4 lg:col-span-6">
           <div className="bento-card p-6">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded border border-hairline bg-canvas px-2 py-0.5 font-data text-[11px] font-semibold text-ink">
+              <span className="rounded-md border border-hairline bg-canvas px-2.5 py-0.5 font-data text-[11px] font-semibold text-ink">
                 SKU {variant.sku}
               </span>
               <span
-                className={`rounded px-2 py-0.5 font-data text-[11px] font-semibold ${
+                className={`rounded-md px-2.5 py-0.5 font-data text-[11px] font-semibold tabular-nums ${
                   pricing.isBulk
                     ? "bg-verified-soft text-verified"
                     : "bg-canvas text-ink-muted"
@@ -189,7 +191,7 @@ export function ProductDetailPage() {
 
             {/* Variant Selector */}
             <div className="mt-5">
-              <p className="mb-2 font-data text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              <p className="mb-2 font-data text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 Select SKU Variant
               </p>
               <div className="flex flex-wrap gap-2">
@@ -206,17 +208,17 @@ export function ProductDetailPage() {
                         setSelectedVariantId(v.id);
                         setQuantity((prev) => Math.min(prev, Math.max(1, v.stock_quantity)));
                       }}
-                      className={`rounded-xl border px-3 py-2 text-left transition-colors ${
+                      className={`rounded-xl border px-3.5 py-2 text-left transition-all ${
                         isSelected
-                          ? "border-ink bg-ink text-white"
-                          : "border-hairline bg-canvas text-ink hover:border-ink/40"
+                          ? "border-obsidian bg-obsidian text-white shadow-sm"
+                          : "border-hairline bg-canvas text-ink hover:border-slate-300"
                       }`}
                     >
                       <span className="block font-data text-xs font-bold">{v.sku}</span>
                       {attrs && (
                         <span
                           className={`block font-data text-[10px] ${
-                            isSelected ? "text-white/75" : "text-ink-muted"
+                            isSelected ? "text-slate-300" : "text-ink-muted"
                           }`}
                         >
                           {attrs}
@@ -231,7 +233,7 @@ export function ProductDetailPage() {
             {/* Quantity Stepper + Presets */}
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-5">
               <div>
-                <p className="mb-1.5 font-data text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                <p className="mb-1.5 font-data text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                   Procurement Quantity
                 </p>
                 <div className="inline-flex items-center rounded-xl border border-hairline bg-canvas">
@@ -253,7 +255,7 @@ export function ProductDetailPage() {
                         setQuantity(Math.max(1, Math.min(val, Math.max(1, variant.stock_quantity))));
                       }
                     }}
-                    className="w-16 bg-transparent text-center font-data text-sm font-bold text-ink focus:outline-none"
+                    className="w-16 bg-transparent text-center font-data text-sm font-bold tabular-nums text-ink focus:outline-none"
                   />
                   <button
                     type="button"
@@ -275,10 +277,10 @@ export function ProductDetailPage() {
                       key={preset}
                       type="button"
                       onClick={() => setQuantity(preset)}
-                      className={`rounded-lg border px-2.5 py-1.5 font-data text-xs font-semibold transition-colors ${
+                      className={`rounded-xl border px-3 py-1.5 font-data text-xs font-semibold tabular-nums transition-all ${
                         quantity === preset
-                          ? "border-ink bg-ink text-white"
-                          : "border-hairline bg-canvas text-ink hover:border-ink/40"
+                          ? "border-obsidian bg-obsidian text-white shadow-sm"
+                          : "border-hairline bg-canvas text-ink hover:border-slate-300"
                       }`}
                     >
                       {preset === variant.min_bulk_qty ? `${preset} (Bulk)` : `${preset}u`}
@@ -288,14 +290,14 @@ export function ProductDetailPage() {
             </div>
 
             {!pricing.isBulk && pricing.unitsRemainingForBulk > 0 && (
-              <p className="mt-2 font-data text-xs text-signal">
+              <p className="mt-2.5 font-data text-xs font-medium tabular-nums text-royal">
                 Add {pricing.unitsRemainingForBulk} more unit(s) to unlock Bulk Price{" "}
                 {formatINR(variant.bulk_price)}/unit.
               </p>
             )}
 
             {/* Live GST & Pricing Breakdown Table */}
-            <div className="mt-5 rounded-xl border border-hairline bg-canvas p-4 font-data text-xs">
+            <div className="mt-5 rounded-xl border border-hairline bg-canvas p-4 font-data text-xs tabular-nums">
               <div className="flex justify-between py-1 text-ink-muted">
                 <span>Applied Unit Rate ({pricing.isBulk ? "BULK" : "RETAIL"})</span>
                 <span className="font-semibold text-ink">{formatINR(pricing.unitPrice)}</span>
@@ -314,7 +316,7 @@ export function ProductDetailPage() {
                   <span className="font-bold">-{formatINR(pricing.savings)}</span>
                 </div>
               )}
-              <div className="mt-2 flex justify-between border-t border-hairline pt-2 text-base font-bold text-ink">
+              <div className="mt-2 flex justify-between border-t border-hairline pt-2.5 text-base font-bold text-ink">
                 <span>Total Incl. GST</span>
                 <span>{formatINR(pricing.total)}</span>
               </div>
@@ -322,14 +324,14 @@ export function ProductDetailPage() {
 
             {/* Add to Cart CTA */}
             <div className="mt-5 flex items-center justify-between gap-4">
-              <div className="font-data text-xs">
-                <span className="block text-ink-muted">AVAILABLE STOCK</span>
+              <div className="font-data text-xs tabular-nums">
+                <span className="block text-[10px] uppercase text-ink-muted">AVAILABLE STOCK</span>
                 <span
                   className={`font-bold ${
                     variant.stock_quantity === 0
                       ? "text-ink-muted"
                       : variant.stock_quantity <= 5
-                      ? "text-signal"
+                      ? "text-amberalert"
                       : "text-verified"
                   }`}
                 >
@@ -341,7 +343,9 @@ export function ProductDetailPage() {
                 type="button"
                 disabled={variant.stock_quantity === 0 || isAdding}
                 onClick={handleAdd}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-signal px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-signal-hover disabled:cursor-not-allowed disabled:opacity-45"
+                className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 font-data text-sm font-semibold tabular-nums transition-all disabled:cursor-not-allowed disabled:opacity-45 ${
+                  added ? "bg-verified text-white" : "btn-royal"
+                }`}
               >
                 {added ? <Check className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" />}
                 <span>

@@ -27,20 +27,20 @@ export function ToastStack() {
             initial={{ opacity: 0, y: 12, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            className="pointer-events-auto flex items-start justify-between gap-3 rounded-xl border border-[#262624] bg-ink px-4 py-3 text-canvas shadow-lg"
+            className="pointer-events-auto flex items-start justify-between gap-3 rounded-2xl border border-white/15 bg-slate-950/95 px-4 py-3 text-white shadow-executive backdrop-blur-md"
           >
             <div className="flex items-start gap-2.5">
               {toast.tone === "success" ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-verified" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-verified-bright" />
               ) : toast.tone === "error" ? (
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
               ) : (
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-amberalert" />
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-amberalert-bright" />
               )}
               <div>
                 <p className="text-xs font-bold text-white">{toast.title}</p>
                 {toast.description && (
-                  <p className="mt-0.5 font-data text-[11px] text-white/70">
+                  <p className="mt-0.5 font-data text-[11px] text-slate-300">
                     {toast.description}
                   </p>
                 )}
@@ -49,7 +49,7 @@ export function ToastStack() {
             <button
               type="button"
               onClick={() => dispatch(dismissToast(toast.id))}
-              className="text-white/50 hover:text-white"
+              className="text-slate-400 transition-colors hover:text-white"
             >
               <X className="h-3.5 w-3.5" />
             </button>

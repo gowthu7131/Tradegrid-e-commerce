@@ -54,8 +54,10 @@ export function CheckoutPage() {
     return (
       <main className="mx-auto max-w-[820px] px-4 py-12 sm:px-6">
         <div className="bento-card p-8 text-center">
-          <Lock className="mx-auto h-8 w-8 text-signal" />
-          <h1 className="mt-3 text-xl font-bold text-ink">Authenticate to Lock Inventory</h1>
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-royal-soft text-royal">
+            <Lock className="h-6 w-6" />
+          </div>
+          <h1 className="mt-4 text-xl font-bold text-ink">Authenticate to Lock Inventory</h1>
           <p className="mt-1.5 text-sm text-ink-muted">
             Sign in or use the top-bar 1-Click Demo Switcher. Your guest cart items merge
             automatically on sign-in.
@@ -63,7 +65,7 @@ export function CheckoutPage() {
           <button
             type="button"
             onClick={() => dispatch(openAuthModal("login"))}
-            className="mt-5 rounded-xl bg-signal px-5 py-2.5 text-xs font-semibold text-white hover:bg-signal-hover"
+            className="btn-royal mt-5 rounded-xl px-5 py-2.5 text-xs font-semibold"
           >
             Sign In &amp; Continue Checkout
           </button>
@@ -133,23 +135,23 @@ export function CheckoutPage() {
   if (createdOrder) {
     return (
       <main className="mx-auto max-w-[960px] space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div className="bento-obsidian p-6 sm:p-8">
+        <div className="hero-mesh-obsidian p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded bg-verified/20 px-2.5 py-1 font-data text-[11px] font-bold text-verified">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-verified-bright/30 bg-verified/15 px-3 py-1 font-data text-[11px] font-bold text-verified-bright">
                 <Lock className="h-3 w-3" />
                 STOCK LOCKED &amp; SPLIT ATOMICALLY
               </span>
               <h1 className="mt-3 font-data text-2xl font-bold text-white sm:text-3xl">
                 {createdOrder.order_number}
               </h1>
-              <p className="mt-1 font-data text-xs text-white/70">
+              <p className="mt-1 font-data text-xs tabular-nums text-slate-300">
                 1 MasterOrder → {createdOrder.sub_orders.length} Independent Vendor SubOrders
               </p>
             </div>
             <div className="text-right font-data">
-              <span className="block text-[11px] text-white/60">SETTLEMENT TOTAL</span>
-              <span className="text-2xl font-bold text-white">
+              <span className="block text-[11px] uppercase text-slate-400">SETTLEMENT TOTAL</span>
+              <span className="text-2xl font-bold tabular-nums text-white">
                 {formatINR(createdOrder.total_amount)}
               </span>
             </div>
@@ -160,29 +162,33 @@ export function CheckoutPage() {
             {createdOrder.sub_orders.map((sub) => (
               <div
                 key={sub.id}
-                className="rounded-xl border border-white/15 bg-white/5 p-3.5 font-data text-xs"
+                className="rounded-xl border border-white/15 bg-white/5 p-4 font-data text-xs"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-white">{sub.sub_order_number}</span>
                   <span
-                    className={`rounded px-2 py-0.5 text-[10px] font-bold ${
-                      paidDone ? "bg-verified/20 text-verified" : "bg-amberalert/20 text-amberalert"
+                    className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                      paidDone
+                        ? "bg-verified/20 text-verified-bright"
+                        : "bg-amberalert/20 text-amberalert-bright"
                     }`}
                   >
                     {paidDone ? "CONFIRMED" : sub.status}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-white/70">{sub.vendor.store_name}</p>
-                <p className="mt-2 font-bold text-white">{formatINR(sub.total_amount)}</p>
+                <p className="mt-1 text-[11px] text-slate-300">{sub.vendor.store_name}</p>
+                <p className="mt-2 font-bold tabular-nums text-white">
+                  {formatINR(sub.total_amount)}
+                </p>
               </div>
             ))}
           </div>
 
           {/* Razorpay Settlement Control */}
           <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-5 sm:flex-row sm:items-center">
-            <div className="font-data text-xs text-white/75">
+            <div className="font-data text-xs text-slate-300">
               <div className="flex items-center gap-2">
-                <CreditCard className="h-4 w-4 text-signal" />
+                <CreditCard className="h-4 w-4 text-indigo-400" />
                 <span>
                   Razorpay Order:{" "}
                   <strong className="text-white">
@@ -190,7 +196,7 @@ export function CheckoutPage() {
                   </strong>
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-white/55">
+              <p className="mt-1 text-[11px] text-slate-400">
                 Test-mode payment simulation invokes POST /api/v1/payments/simulate-success/
               </p>
             </div>
@@ -210,7 +216,7 @@ export function CheckoutPage() {
                 type="button"
                 disabled={isSimulating || isCreatingRzp}
                 onClick={handleSimulatePayment}
-                className="inline-flex items-center gap-2 rounded-xl bg-signal px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-signal-hover disabled:opacity-50"
+                className="btn-royal inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold disabled:opacity-50"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>
@@ -236,7 +242,7 @@ export function CheckoutPage() {
           </p>
           <Link
             to="/"
-            className="mt-4 inline-flex rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-signal"
+            className="btn-royal mt-4 inline-flex rounded-xl px-4 py-2 text-xs font-semibold"
           >
             Browse TradeGrid Catalog
           </Link>
@@ -247,17 +253,21 @@ export function CheckoutPage() {
 
   return (
     <main className="mx-auto max-w-[1280px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="font-data text-[11px] font-semibold uppercase tracking-wider text-verified">
+          <span className="font-data text-[11px] font-bold uppercase tracking-wider text-verified">
             ATOMIC MULTI-VENDOR CHECKOUT
           </span>
           <h1 className="mt-1 text-2xl font-extrabold tracking-tightest text-ink">
             Dispatch Split &amp; Inventory Lock
           </h1>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-lg border border-hairline bg-surface px-3 py-1.5 font-data text-[11px] text-ink">
-          <Lock className={`h-3.5 w-3.5 ${isCheckingOut ? "animate-pulse text-signal" : "text-verified"}`} />
+        <div className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface px-3.5 py-2 font-data text-[11px] font-semibold text-ink shadow-sm">
+          <Lock
+            className={`h-3.5 w-3.5 ${
+              isCheckingOut ? "animate-pulse text-amberalert" : "text-verified"
+            }`}
+          />
           <span>
             {isCheckingOut
               ? "EXECUTING SELECT FOR UPDATE..."
@@ -282,7 +292,7 @@ export function CheckoutPage() {
                   required
                   value={address.full_name}
                   onChange={(e) => setAddress({ ...address, full_name: e.target.value })}
-                  className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-ink focus:bg-surface focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-royal focus:bg-surface focus:outline-none"
                 />
               </div>
               <div>
@@ -293,7 +303,7 @@ export function CheckoutPage() {
                   required
                   value={address.phone}
                   onChange={(e) => setAddress({ ...address, phone: e.target.value })}
-                  className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-data text-xs text-ink focus:border-ink focus:bg-surface focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-canvas px-3 py-2 font-data text-xs tabular-nums text-ink focus:border-royal focus:bg-surface focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -304,7 +314,7 @@ export function CheckoutPage() {
                   required
                   value={address.line1}
                   onChange={(e) => setAddress({ ...address, line1: e.target.value })}
-                  className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-ink focus:bg-surface focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-royal focus:bg-surface focus:outline-none"
                 />
               </div>
               <div>
@@ -315,7 +325,7 @@ export function CheckoutPage() {
                   required
                   value={address.city}
                   onChange={(e) => setAddress({ ...address, city: e.target.value })}
-                  className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-ink focus:bg-surface focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-royal focus:bg-surface focus:outline-none"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2.5">
@@ -327,7 +337,7 @@ export function CheckoutPage() {
                     required
                     value={address.state}
                     onChange={(e) => setAddress({ ...address, state: e.target.value })}
-                    className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-ink focus:bg-surface focus:outline-none"
+                    className="w-full rounded-xl border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-royal focus:bg-surface focus:outline-none"
                   />
                 </div>
                 <div>
@@ -338,7 +348,7 @@ export function CheckoutPage() {
                     required
                     value={address.pincode}
                     onChange={(e) => setAddress({ ...address, pincode: e.target.value })}
-                    className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-data text-xs text-ink focus:border-ink focus:bg-surface focus:outline-none"
+                    className="w-full rounded-xl border border-hairline bg-canvas px-3 py-2 font-data text-xs tabular-nums text-ink focus:border-royal focus:bg-surface focus:outline-none"
                   />
                 </div>
               </div>
@@ -353,7 +363,7 @@ export function CheckoutPage() {
               <div key={group.vendor.id} className="bento-card overflow-hidden">
                 <div className="flex items-center justify-between border-b border-hairline bg-canvas px-4 py-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="rounded bg-ink px-1.5 py-0.5 font-data text-[10px] font-bold text-white">
+                    <span className="rounded-md bg-obsidian px-2 py-0.5 font-data text-[10px] font-bold text-white">
                       SUB-ORDER V0{idx + 1}
                     </span>
                     <Building2 className="h-3.5 w-3.5 text-ink-muted" />
@@ -362,7 +372,7 @@ export function CheckoutPage() {
                       <ShieldCheck className="h-3.5 w-3.5 text-verified" />
                     )}
                   </div>
-                  <span className="font-data text-xs font-bold text-ink">
+                  <span className="font-data text-xs font-bold tabular-nums text-ink">
                     {formatINR(group.total_amount)}
                   </span>
                 </div>
@@ -376,12 +386,12 @@ export function CheckoutPage() {
                         <p className="truncate font-sans font-semibold text-ink">
                           {item.product_title}
                         </p>
-                        <p className="text-[10px] text-ink-muted">
+                        <p className="text-[10px] tabular-nums text-ink-muted">
                           {item.sku} · {item.quantity}u × {formatINR(item.unit_price_applied)} (
                           {item.tier_applied})
                         </p>
                       </div>
-                      <span className="shrink-0 font-bold text-ink">
+                      <span className="shrink-0 font-bold tabular-nums text-ink">
                         {formatINR(item.line_total)}
                       </span>
                     </div>
@@ -395,43 +405,45 @@ export function CheckoutPage() {
         {/* Right 5 Cols: Obsidian Summary Module */}
         <div className="lg:col-span-5">
           <div className="bento-obsidian sticky top-20 p-6">
-            <div className="flex items-center justify-between border-b border-white/15 pb-3">
+            <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
               <div className="flex items-center gap-2">
-                <GitBranch className="h-4 w-4 text-signal" />
+                <GitBranch className="h-4 w-4 text-indigo-400" />
                 <span className="font-data text-xs font-bold uppercase tracking-wider text-white">
                   Order Settlement Summary
                 </span>
               </div>
-              <span className="font-data text-[10px] text-verified">INR / GST</span>
+              <span className="rounded bg-amberalert/15 px-2 py-0.5 font-data text-[10px] font-bold text-amberalert-bright">
+                INR / GST
+              </span>
             </div>
 
             {summary && (
-              <div className="mt-4 space-y-2.5 font-data text-xs">
-                <div className="flex justify-between text-white/70">
+              <div className="mt-4 space-y-2.5 font-data text-xs tabular-nums">
+                <div className="flex justify-between text-slate-300">
                   <span>Vendor Sub-Orders</span>
-                  <span className="text-white">{summary.vendor_count} Splits</span>
+                  <span className="font-semibold text-white">{summary.vendor_count} Splits</span>
                 </div>
-                <div className="flex justify-between text-white/70">
+                <div className="flex justify-between text-slate-300">
                   <span>Total Procurement Units</span>
-                  <span className="text-white">{summary.total_units} Units</span>
+                  <span className="font-semibold text-white">{summary.total_units} Units</span>
                 </div>
-                <div className="flex justify-between text-white/70">
+                <div className="flex justify-between text-slate-300">
                   <span>Taxable Subtotal</span>
-                  <span className="text-white">{formatINR(summary.subtotal_amount)}</span>
+                  <span className="font-semibold text-white">{formatINR(summary.subtotal_amount)}</span>
                 </div>
-                <div className="flex justify-between text-white/70">
+                <div className="flex justify-between text-slate-300">
                   <span>GST Breakdown</span>
-                  <span className="text-white">{formatINR(summary.gst_amount)}</span>
+                  <span className="font-semibold text-white">{formatINR(summary.gst_amount)}</span>
                 </div>
                 {Number.parseFloat(summary.bulk_savings) > 0 && (
-                  <div className="flex justify-between text-verified">
+                  <div className="flex justify-between font-semibold text-verified-bright">
                     <span>Bulk Tier Savings</span>
                     <span>-{formatINR(summary.bulk_savings)}</span>
                   </div>
                 )}
                 <div className="flex justify-between border-t border-white/15 pt-3 text-base font-bold text-white">
                   <span>Grand Total</span>
-                  <span>{formatINR(summary.total_amount)}</span>
+                  <span className="text-lg">{formatINR(summary.total_amount)}</span>
                 </div>
               </div>
             )}
@@ -439,7 +451,7 @@ export function CheckoutPage() {
             <button
               type="submit"
               disabled={isCheckingOut || vendorGroups.length === 0}
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-signal px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-signal-hover disabled:opacity-50"
+              className="btn-royal mt-6 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold disabled:opacity-50"
             >
               <Lock className="h-4 w-4" />
               <span>
@@ -448,7 +460,7 @@ export function CheckoutPage() {
                   : "Lock Stock & Create Split Order"}
               </span>
             </button>
-            <p className="mt-2.5 text-center font-data text-[10px] text-white/55">
+            <p className="mt-2.5 text-center font-data text-[10px] text-slate-400">
               Deterministic UUID row locks prevent race conditions &amp; overselling.
             </p>
           </div>

@@ -21,14 +21,14 @@ export function FilterRail() {
     <aside className="bento-card h-fit space-y-5 p-4 lg:sticky lg:top-20">
       <div className="flex items-center justify-between border-b border-hairline pb-3">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-4 w-4 text-signal" />
+          <SlidersHorizontal className="h-4 w-4 text-royal" />
           <h2 className="text-xs font-bold uppercase tracking-wider text-ink">Filter Grid</h2>
         </div>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={() => dispatch(resetCatalogFilters())}
-            className="inline-flex items-center gap-1 font-data text-[10px] font-semibold text-signal hover:underline"
+            className="inline-flex items-center gap-1 font-data text-[10px] font-semibold text-royal hover:underline"
           >
             <RotateCcw className="h-3 w-3" />
             Reset
@@ -38,16 +38,16 @@ export function FilterRail() {
 
       {/* Category Tree */}
       <div>
-        <p className="mb-2 font-data text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+        <p className="mb-2 font-data text-[10px] font-bold uppercase tracking-wider text-ink-muted">
           Category Tree
         </p>
         <div className="space-y-1">
           <button
             type="button"
             onClick={() => dispatch(updateCatalogFilters({ category: "" }))}
-            className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition-colors ${
+            className={`w-full rounded-xl px-2.5 py-1.5 text-left text-xs font-medium transition-colors ${
               filters.category === ""
-                ? "bg-ink text-white"
+                ? "bg-obsidian text-white shadow-sm"
                 : "text-ink-muted hover:bg-canvas hover:text-ink"
             }`}
           >
@@ -58,9 +58,9 @@ export function FilterRail() {
               <button
                 type="button"
                 onClick={() => dispatch(updateCatalogFilters({ category: root.slug }))}
-                className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${
+                className={`w-full rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${
                   filters.category === root.slug
-                    ? "bg-ink text-white"
+                    ? "bg-obsidian text-white shadow-sm"
                     : "text-ink hover:bg-canvas"
                 }`}
               >
@@ -71,9 +71,9 @@ export function FilterRail() {
                   key={child.id}
                   type="button"
                   onClick={() => dispatch(updateCatalogFilters({ category: child.slug }))}
-                  className={`w-full rounded-lg py-1 pl-5 pr-2.5 text-left text-xs transition-colors ${
+                  className={`w-full rounded-xl py-1 pl-5 pr-2.5 text-left text-xs transition-colors ${
                     filters.category === child.slug
-                      ? "bg-signal/10 font-semibold text-signal"
+                      ? "bg-royal-soft font-semibold text-royal"
                       : "text-ink-muted hover:bg-canvas hover:text-ink"
                   }`}
                 >
@@ -87,7 +87,7 @@ export function FilterRail() {
 
       {/* Price Range */}
       <div>
-        <p className="mb-2 font-data text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+        <p className="mb-2 font-data text-[10px] font-bold uppercase tracking-wider text-ink-muted">
           Retail Price Range (INR)
         </p>
         <div className="grid grid-cols-2 gap-2">
@@ -97,7 +97,7 @@ export function FilterRail() {
             placeholder="Min ₹"
             value={filters.minPrice}
             onChange={(e) => dispatch(updateCatalogFilters({ minPrice: e.target.value }))}
-            className="w-full rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-data text-xs text-ink focus:border-ink focus:bg-surface focus:outline-none"
+            className="w-full rounded-xl border border-hairline bg-canvas px-2.5 py-1.5 font-data text-xs tabular-nums text-ink focus:border-royal focus:bg-surface focus:outline-none"
           />
           <input
             type="number"
@@ -105,7 +105,7 @@ export function FilterRail() {
             placeholder="Max ₹"
             value={filters.maxPrice}
             onChange={(e) => dispatch(updateCatalogFilters({ maxPrice: e.target.value }))}
-            className="w-full rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-data text-xs text-ink focus:border-ink focus:bg-surface focus:outline-none"
+            className="w-full rounded-xl border border-hairline bg-canvas px-2.5 py-1.5 font-data text-xs tabular-nums text-ink focus:border-royal focus:bg-surface focus:outline-none"
           />
         </div>
       </div>
@@ -127,7 +127,7 @@ export function FilterRail() {
             type="checkbox"
             checked={filters.inStock}
             onChange={(e) => dispatch(updateCatalogFilters({ inStock: e.target.checked }))}
-            className="h-4 w-4 accent-signal"
+            className="h-4 w-4 accent-royal"
           />
         </label>
       </div>
