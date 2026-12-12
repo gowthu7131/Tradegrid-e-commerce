@@ -1,5 +1,5 @@
 import type { CartPayload } from "../../types/api";
-import { setStoredGuestToken } from "../slices/authSlice";
+import { clearStoredCartData, setStoredGuestToken } from "../slices/authSlice";
 import { baseApi } from "./baseApi";
 
 function syncGuestTokenFromCart(data: CartPayload) {
@@ -29,9 +29,10 @@ export const cartApi = baseApi.injectEndpoints({
         body,
       }),
       invalidatesTags: ["Cart"],
-      async onQueryStarted(_arg, { queryFulfilled }) {
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         const { data } = await queryFulfilled;
         syncGuestTokenFromCart(data);
+        dispatch(cartApi.util.updateQueryData("getCart", undefined, () => data));
       },
     }),
     updateCartItem: builder.mutation<CartPayload, { item_id: string; quantity: number }>({
@@ -41,6 +42,10 @@ export const cartApi = baseApi.injectEndpoints({
         body: { quantity },
       }),
       invalidatesTags: ["Cart"],
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        const { data } = await queryFulfilled;
+        dispatch(cartApi.util.updateQueryData("getCart", undefined, () => data));
+      },
     }),
     removeCartItem: builder.mutation<CartPayload, string>({
       query: (item_id) => ({
@@ -48,6 +53,15 @@ export const cartApi = baseApi.injectEndpoints({
         method: "DELETE",
       }),
       invalidatesTags: ["Cart"],
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        const { data } = await queryFulfilled;
+        if (data.guest_token) {
+          syncGuestTokenFromCart(data);
+        } else {
+          setStoredGuestToken(null);
+        }
+        dispatch(cartApi.util.updateQueryData("getCart", undefined, () => data));
+      },
     }),
     clearCart: builder.mutation<CartPayload, void>({
       query: () => ({
@@ -55,6 +69,11 @@ export const cartApi = baseApi.injectEndpoints({
         method: "DELETE",
       }),
       invalidatesTags: ["Cart"],
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        const { data } = await queryFulfilled;
+        clearStoredCartData();
+        dispatch(cartApi.util.updateQueryData("getCart", undefined, () => data));
+      },
     }),
   }),
 });

@@ -197,7 +197,7 @@ class Command(BaseCommand):
                 "image": "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80",
                 "variants": [
                     {"sku": "APX-CEM-06", "attributes": {"shank": "6mm", "coating": "TiAlN"}, "retail_price": "1450.00", "bulk_price": "1120.00", "min_bulk_qty": 10, "stock_quantity": 64, "is_default": True},
-                    {"sku": "APX-CEM-10", "attributes": {"shank": "10mm", "coating": "TiAlN"}, "retail_price": "2290.00", "bulk_price": "1840.00", "min_bulk_qty": 10, "stock_quantity": 4, "is_default": False},
+                    {"sku": "APX-CEM-10", "attributes": {"shank": "10mm", "coating": "TiAlN"}, "retail_price": "2290.00", "bulk_price": "1840.00", "min_bulk_qty": 10, "stock_quantity": 60, "is_default": False},
                 ],
             },
             {
@@ -209,7 +209,7 @@ class Command(BaseCommand):
                 "gst_rate": Decimal("18.00"),
                 "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80",
                 "variants": [
-                    {"sku": "APX-ER32-BT40", "attributes": {"taper": "BT40", "runout": "5um"}, "retail_price": "3200.00", "bulk_price": "2650.00", "min_bulk_qty": 5, "stock_quantity": 28, "is_default": True},
+                    {"sku": "APX-ER32-BT40", "attributes": {"taper": "BT40", "runout": "5um"}, "retail_price": "3200.00", "bulk_price": "2650.00", "min_bulk_qty": 5, "stock_quantity": 60, "is_default": True},
                 ],
             },
             {
@@ -234,7 +234,7 @@ class Command(BaseCommand):
                 "gst_rate": Decimal("18.00"),
                 "image": "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80",
                 "variants": [
-                    {"sku": "APX-TNUT-4040", "attributes": {"profile": "4040", "thread": "M6"}, "retail_price": "340.00", "bulk_price": "255.00", "min_bulk_qty": 20, "stock_quantity": 3, "is_default": True},
+                    {"sku": "APX-TNUT-4040", "attributes": {"profile": "4040", "thread": "M6"}, "retail_price": "340.00", "bulk_price": "255.00", "min_bulk_qty": 20, "stock_quantity": 90, "is_default": True},
                 ],
             },
             {
@@ -246,8 +246,8 @@ class Command(BaseCommand):
                 "gst_rate": Decimal("18.00"),
                 "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
                 "variants": [
-                    {"sku": "VGD-ESP32-DIN", "attributes": {"flash": "16MB", "bus": "RS485+CAN"}, "retail_price": "2850.00", "bulk_price": "2290.00", "min_bulk_qty": 10, "stock_quantity": 45, "is_default": True},
-                    {"sku": "VGD-ESP32-POE", "attributes": {"flash": "16MB", "bus": "PoE+RS485"}, "retail_price": "3450.00", "bulk_price": "2790.00", "min_bulk_qty": 10, "stock_quantity": 22, "is_default": False},
+                    {"sku": "VGD-ESP32-DIN", "attributes": {"flash": "16MB", "bus": "RS485+CAN"}, "retail_price": "2850.00", "bulk_price": "2290.00", "min_bulk_qty": 10, "stock_quantity": 65, "is_default": True},
+                    {"sku": "VGD-ESP32-POE", "attributes": {"flash": "16MB", "bus": "PoE+RS485"}, "retail_price": "3450.00", "bulk_price": "2790.00", "min_bulk_qty": 10, "stock_quantity": 55, "is_default": False},
                 ],
             },
             {
@@ -259,7 +259,7 @@ class Command(BaseCommand):
                 "gst_rate": Decimal("18.00"),
                 "image": "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=900&q=80",
                 "variants": [
-                    {"sku": "VGD-STM32H7-01", "attributes": {"clock": "480MHz", "ram": "1MB"}, "retail_price": "1950.00", "bulk_price": "1580.00", "min_bulk_qty": 10, "stock_quantity": 38, "is_default": True},
+                    {"sku": "VGD-STM32H7-01", "attributes": {"clock": "480MHz", "ram": "1MB"}, "retail_price": "1950.00", "bulk_price": "1580.00", "min_bulk_qty": 10, "stock_quantity": 60, "is_default": True},
                 ],
             },
             {
@@ -272,7 +272,7 @@ class Command(BaseCommand):
                 "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80",
                 "variants": [
                     {"sku": "VGD-PSU-24V10A", "attributes": {"output": "24VDC 10A", "power": "240W"}, "retail_price": "1650.00", "bulk_price": "1320.00", "min_bulk_qty": 10, "stock_quantity": 52, "is_default": True},
-                    {"sku": "VGD-PSU-48V10A", "attributes": {"output": "48VDC 10A", "power": "480W"}, "retail_price": "2750.00", "bulk_price": "2240.00", "min_bulk_qty": 10, "stock_quantity": 4, "is_default": False},
+                    {"sku": "VGD-PSU-48V10A", "attributes": {"output": "48VDC 10A", "power": "480W"}, "retail_price": "2750.00", "bulk_price": "2240.00", "min_bulk_qty": 10, "stock_quantity": 55, "is_default": False},
                 ],
             },
             {
@@ -284,7 +284,7 @@ class Command(BaseCommand):
                 "gst_rate": Decimal("18.00"),
                 "image": "https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=900&q=80",
                 "variants": [
-                    {"sku": "VGD-CL57-DRV", "attributes": {"voltage": "24-50VDC", "current": "4.2A"}, "retail_price": "2400.00", "bulk_price": "1920.00", "min_bulk_qty": 10, "stock_quantity": 30, "is_default": True},
+                    {"sku": "VGD-CL57-DRV", "attributes": {"voltage": "24-50VDC", "current": "4.2A"}, "retail_price": "2400.00", "bulk_price": "1920.00", "min_bulk_qty": 10, "stock_quantity": 60, "is_default": True},
                 ],
             },
             {
@@ -309,7 +309,7 @@ class Command(BaseCommand):
                 "gst_rate": Decimal("12.00"),
                 "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80",
                 "variants": [
-                    {"sku": "MNL-ESD-200", "attributes": {"size": "200x150x45mm", "bundle": "50 units"}, "retail_price": "1850.00", "bulk_price": "1480.00", "min_bulk_qty": 10, "stock_quantity": 40, "is_default": True},
+                    {"sku": "MNL-ESD-200", "attributes": {"size": "200x150x45mm", "bundle": "50 units"}, "retail_price": "1850.00", "bulk_price": "1480.00", "min_bulk_qty": 10, "stock_quantity": 70, "is_default": True},
                 ],
             },
             {
@@ -333,7 +333,7 @@ class Command(BaseCommand):
                 "gst_rate": Decimal("18.00"),
                 "image": "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=80",
                 "variants": [
-                    {"sku": "MNL-VOID-48MM", "attributes": {"width": "48mm x 50m", "color": "Signal Red"}, "retail_price": "680.00", "bulk_price": "510.00", "min_bulk_qty": 10, "stock_quantity": 2, "is_default": True},
+                    {"sku": "MNL-VOID-48MM", "attributes": {"width": "48mm x 50m", "color": "Signal Red"}, "retail_price": "680.00", "bulk_price": "510.00", "min_bulk_qty": 10, "stock_quantity": 80, "is_default": True},
                 ],
             },
         ]
@@ -360,7 +360,7 @@ class Command(BaseCommand):
                     display_order=0,
                 )
             for v_spec in item["variants"]:
-                variant, _ = ProductVariant.objects.get_or_create(
+                variant, created = ProductVariant.objects.get_or_create(
                     sku=v_spec["sku"],
                     defaults={
                         "product": product,
@@ -372,6 +372,9 @@ class Command(BaseCommand):
                         "is_default": v_spec["is_default"],
                     },
                 )
+                if not created and variant.stock_quantity < v_spec["stock_quantity"]:
+                    variant.stock_quantity = v_spec["stock_quantity"]
+                    variant.save(update_fields=["stock_quantity", "updated_at"])
                 variants_by_sku[variant.sku] = variant
 
         # Seed a realistic split multi-vendor MasterOrder if none exists for the demo buyer

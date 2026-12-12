@@ -9,16 +9,19 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../store";
 import {
+  cartApi,
   useClearCartMutation,
   useGetCartQuery,
   useRemoveCartItemMutation,
   useUpdateCartItemMutation,
 } from "../../store/api/cartApi";
-import { openAuthModal, setCartDrawerOpen } from "../../store/slices/uiSlice";
-import { formatINR } from "../../utils/format";
+import { clearStoredCartData } from "../../store/slices/authSlice";
+import { openAuthModal, pushToast, setCartDrawerOpen } from "../../store/slices/uiSlice";
+import { extractApiError, formatINR } from "../../utils/format";
 
 export function CartDrawer() {
   const dispatch = useAppDispatch();
@@ -26,13 +29,65 @@ export function CartDrawer() {
   const isOpen = useAppSelector((s) => s.ui.isCartDrawerOpen);
   const user = useAppSelector((s) => s.auth.user);
 
-  const { data: cart } = useGetCartQuery();
+  const { data: cart, refetch: refetchCart } = useGetCartQuery();
   const [updateItem, { isLoading: isUpdating }] = useUpdateCartItemMutation();
-  const [removeItem] = useRemoveCartItemMutation();
-  const [clearCart] = useClearCartMutation();
+  const [removeItem, { isLoading: isRemoving }] = useRemoveCartItemMutation();
+  const [clearCart, { isLoading: isClearing }] = useClearCartMutation();
+  const [removingItemId, setRemovingItemId] = useState<string | null>(null);
 
   const vendorGroups = cart?.vendor_groups ?? [];
   const summary = cart?.summary;
+  const isMutating = isUpdating || isRemoving || isClearing;
+
+  const handleUpdateQuantity = async (itemId: string, nextQuantity: number) => {
+    try {
+      await updateItem({ item_id: itemId, quantity: nextQuantity }).unwrap();
+    } catch (err) {
+      dispatch(
+        pushToast({
+          title: "Cart Update Failed",
+          description: extractApiError(err),
+          tone: "error",
+        })
+      );
+    }
+  };
+
+  const handleRemoveItem = async (itemId: string) => {
+    setRemovingItemId(itemId);
+    try {
+      await removeItem(itemId).unwrap();
+      dispatch(cartApi.util.invalidateTags(["Cart"]));
+      await refetchCart();
+    } catch (err) {
+      dispatch(
+        pushToast({
+          title: "Cannot Remove Item",
+          description: extractApiError(err),
+          tone: "error",
+        })
+      );
+    } finally {
+      setRemovingItemId(null);
+    }
+  };
+
+  const handleClearCart = async () => {
+    try {
+      await clearCart().unwrap();
+      clearStoredCartData();
+      dispatch(cartApi.util.invalidateTags(["Cart"]));
+      await refetchCart();
+    } catch (err) {
+      dispatch(
+        pushToast({
+          title: "Cannot Clear Cart",
+          description: extractApiError(err),
+          tone: "error",
+        })
+      );
+    }
+  };
 
   const handleProceedCheckout = () => {
     dispatch(setCartDrawerOpen(false));
@@ -80,10 +135,11 @@ export function CartDrawer() {
                 {vendorGroups.length > 0 && (
                   <button
                     type="button"
-                    onClick={() => clearCart()}
-                    className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 font-data text-[11px] text-slate-300 transition-colors hover:border-signal/60 hover:text-rose-300"
+                    disabled={isMutating}
+                    onClick={handleClearCart}
+                    className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 font-data text-[11px] text-slate-300 transition-colors hover:border-signal/60 hover:text-rose-300 disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    Clear
+                    {isClearing ? "Clearing..." : "Clear"}
                   </button>
                 )}
                 <button
@@ -171,9 +227,11 @@ export function CartDrawer() {
                               </div>
                               <button
                                 type="button"
-                                onClick={() => removeItem(item.id)}
-                                className="text-ink-muted transition-colors hover:text-signal"
+                                disabled={isMutating || removingItemId === item.id}
+                                onClick={() => handleRemoveItem(item.id)}
+                                className="text-ink-muted transition-colors hover:text-signal disabled:cursor-not-allowed disabled:opacity-40"
                                 title="Remove item"
+                                aria-label="Remove item"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -218,10 +276,8 @@ export function CartDrawer() {
                               <div className="inline-flex items-center rounded-lg border border-hairline bg-canvas">
                                 <button
                                   type="button"
-                                  disabled={isUpdating}
-                                  onClick={() =>
-                                    updateItem({ item_id: item.id, quantity: item.quantity - 1 })
-                                  }
+                                  disabled={isMutating}
+                                  onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
                                   className="px-2 py-1 text-ink-muted hover:text-ink disabled:opacity-40"
                                 >
                                   <Minus className="h-3 w-3" />
@@ -231,10 +287,8 @@ export function CartDrawer() {
                                 </span>
                                 <button
                                   type="button"
-                                  disabled={isUpdating || item.quantity >= item.stock_quantity}
-                                  onClick={() =>
-                                    updateItem({ item_id: item.id, quantity: item.quantity + 1 })
-                                  }
+                                  disabled={isMutating || item.quantity >= item.stock_quantity}
+                                  onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
                                   className="px-2 py-1 text-ink-muted hover:text-ink disabled:opacity-40"
                                 >
                                   <Plus className="h-3 w-3" />

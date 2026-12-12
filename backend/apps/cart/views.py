@@ -9,7 +9,7 @@ from rest_framework.views import APIView
 
 from apps.products.models import ProductVariant
 
-from .models import CartItem
+from .models import Cart, CartItem
 from .serializers import AddCartItemSerializer, MergeCartSerializer, UpdateCartItemSerializer
 from .services import build_cart_payload, merge_guest_cart, parse_guest_token, resolve_cart
 
@@ -30,6 +30,16 @@ class CartDetailView(APIView):
         cart = resolve_cart(request, create=False)
         if cart is not None:
             cart.items.all().delete()
+            if cart.user_id is None:
+                cart.delete()
+                cart = None
+
+        # Also delete any unmerged guest cart referenced by X-Guest-Cart-Token so
+        # items cannot reappear after sign-out or cache invalidation.
+        guest_uuid = parse_guest_token(request.headers.get("X-Guest-Cart-Token"))
+        if guest_uuid is not None:
+            Cart.objects.filter(guest_token=guest_uuid, user__isnull=True).delete()
+
         return Response(build_cart_payload(cart), status=status.HTTP_200_OK)
 
 

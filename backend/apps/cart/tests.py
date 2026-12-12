@@ -113,3 +113,86 @@ class CartDualTierAndMergeTests(TestCase):
             resp = self.client.post(reverse("cart:cart-merge"), body, format="json")
             self.assertEqual(resp.status_code, status.HTTP_200_OK)
             self.assertEqual(resp.data["vendor_groups"], [])
+
+    def test_delete_cart_item_and_clear_cart_persist_across_get_for_guest_and_user(self):
+        # Guest flow: add item, delete item, verify GET returns empty
+        add_resp = self.client.post(
+            reverse("cart:cart-item-add"),
+            {"variant_id": str(self.variant.id), "quantity": 3},
+            format="json",
+        )
+        self.assertEqual(add_resp.status_code, status.HTTP_200_OK)
+        guest_token = add_resp.data["guest_token"]
+        item_id = add_resp.data["vendor_groups"][0]["items"][0]["id"]
+
+        del_resp = self.client.delete(
+            reverse("cart:cart-item-detail", kwargs={"item_id": item_id}),
+            HTTP_X_GUEST_CART_TOKEN=guest_token,
+        )
+        self.assertEqual(del_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(del_resp.data["vendor_groups"], [])
+
+        get_after_del = self.client.get(
+            reverse("cart:cart-detail"),
+            HTTP_X_GUEST_CART_TOKEN=guest_token,
+        )
+        self.assertEqual(get_after_del.status_code, status.HTTP_200_OK)
+        self.assertEqual(get_after_del.data["vendor_groups"], [])
+        self.assertEqual(get_after_del.data["summary"]["total_units"], 0)
+
+        # Guest clear flow: add item again, clear cart, verify GET returns empty even with token
+        readd_resp = self.client.post(
+            reverse("cart:cart-item-add"),
+            {"variant_id": str(self.variant.id), "quantity": 4},
+            format="json",
+            HTTP_X_GUEST_CART_TOKEN=guest_token,
+        )
+        self.assertEqual(readd_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(readd_resp.data["summary"]["total_units"], 4)
+
+        clear_resp = self.client.delete(
+            reverse("cart:cart-detail"),
+            HTTP_X_GUEST_CART_TOKEN=guest_token,
+        )
+        self.assertEqual(clear_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(clear_resp.data["vendor_groups"], [])
+        self.assertIsNone(clear_resp.data["guest_token"])
+
+        get_after_clear = self.client.get(
+            reverse("cart:cart-detail"),
+            HTTP_X_GUEST_CART_TOKEN=guest_token,
+        )
+        self.assertEqual(get_after_clear.status_code, status.HTTP_200_OK)
+        self.assertEqual(get_after_clear.data["vendor_groups"], [])
+
+        # Authenticated user flow: add, delete item, re-add, clear cart
+        self.client.force_authenticate(user=self.buyer)
+        auth_add = self.client.post(
+            reverse("cart:cart-item-add"),
+            {"variant_id": str(self.variant.id), "quantity": 5},
+            format="json",
+        )
+        auth_item_id = auth_add.data["vendor_groups"][0]["items"][0]["id"]
+        auth_del = self.client.delete(reverse("cart:cart-item-detail", kwargs={"item_id": auth_item_id}))
+        self.assertEqual(auth_del.status_code, status.HTTP_200_OK)
+        self.assertEqual(self.client.get(reverse("cart:cart-detail")).data["vendor_groups"], [])
+
+        self.client.post(
+            reverse("cart:cart-item-add"),
+            {"variant_id": str(self.variant.id), "quantity": 6},
+            format="json",
+        )
+        auth_clear = self.client.delete(reverse("cart:cart-detail"))
+        self.assertEqual(auth_clear.status_code, status.HTTP_200_OK)
+        self.assertEqual(self.client.get(reverse("cart:cart-detail")).data["vendor_groups"], [])
+
+    def test_cors_preflight_allows_guest_cart_token_header_for_delete(self):
+        preflight = self.client.options(
+            reverse("cart:cart-detail"),
+            HTTP_ORIGIN="http://localhost:5173",
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="DELETE",
+            HTTP_ACCESS_CONTROL_REQUEST_HEADERS="x-guest-cart-token",
+        )
+        self.assertEqual(preflight.status_code, status.HTTP_200_OK)
+        allowed_headers = preflight.headers.get("Access-Control-Allow-Headers", "").lower()
+        self.assertIn("x-guest-cart-token", allowed_headers)

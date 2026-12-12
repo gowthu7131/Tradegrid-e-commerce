@@ -28,6 +28,16 @@ class SeedTradeGridCommandTests(TestCase):
         self.assertEqual(Product.objects.count(), 12)
         self.assertEqual(MasterOrder.objects.count(), 1)
 
+        # Every seeded demo SKU must have enough stock for 10u, 25u, and 50u bulk tiers
+        void_tape = ProductVariant.objects.get(sku="MNL-VOID-48MM")
+        self.assertGreaterEqual(void_tape.stock_quantity, 50)
+        for variant in ProductVariant.objects.all():
+            self.assertGreaterEqual(
+                variant.stock_quantity,
+                50,
+                msg=f"Seeded SKU {variant.sku} stock ({variant.stock_quantity}) is below 50u bulk tier.",
+            )
+
     @override_settings(DEBUG=True)
     def test_seeded_demo_accounts_and_full_e2e_flows(self):
         out = StringIO()

@@ -2,6 +2,7 @@ import os
 from datetime import timedelta
 from pathlib import Path
 
+from corsheaders.defaults import default_headers
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -185,6 +186,10 @@ CORS_ALLOWED_ORIGIN_REGEXES = _env_list(
     "CORS_ALLOWED_ORIGIN_REGEXES",
     [r"^https://.*\.pages\.dev$"],
 )
+CORS_ALLOW_HEADERS = [
+    *default_headers,
+    "x-guest-cart-token",
+]
 CORS_ALLOW_CREDENTIALS = True
 
 CSRF_TRUSTED_ORIGINS = _env_list(

@@ -57,6 +57,10 @@ export function setStoredGuestToken(token: string | null): void {
   }
 }
 
+export function clearStoredCartData(): void {
+  setStoredGuestToken(null);
+}
+
 const initialState: AuthState = loadPersistedAuth();
 
 const authSlice = createSlice({
